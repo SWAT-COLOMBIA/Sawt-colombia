@@ -1,527 +1,282 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101010">
   <meta name="description" content="S.W.A.T. BODYGUARDS - Academia de Seguridad Privada Ltda. Formación y capacitación profesional.">
+
   <title>S.W.A.T. BODYGUARDS | Academia de Seguridad Privada</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    :root {
-      --gold: #d8ae43;
-      --gold-light: #f3d47e;
-      --black: #101010;
-      --dark: #181818;
-      --white: #f5f5f5;
-      --gray: #aaa;
-    }
-
-    body {
-      background: var(--black);
-      color: var(--white);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    header {
-      background: rgba(12,12,12,.97);
-      border-bottom: 1px solid #55451f;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    nav {
-      max-width: 1200px;
-      margin: auto;
-      min-height: 76px;
-      padding: 12px 25px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .logo {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.logo img {
-  width: 95px;
-  height: 65px;
-  object-fit: contain;
-  display: block;
-}
-
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    nav ul a {
-      font-size: 13px;
-      transition: .3s;
-    }
-
-    nav ul a:hover {
-      color: var(--gold);
-    }
-
-    .hero {
-      min-height: 590px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 90px 20px;
-      background:
-        radial-gradient(ellipse at center, #44371b 0%, #17130c 35%, #101010 75%);
-      border-bottom: 1px solid #403319;
-    }
-
-    .hero-content {
-      max-width: 850px;
-    }
-
-    .hero small {
-      color: var(--gold-light);
-      letter-spacing: 5px;
-      font-weight: bold;
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 7vw, 75px);
-      line-height: 1.1;
-      margin: 20px 0;
-      color: var(--gold);
-      letter-spacing: 3px;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: auto;
-      color: #ddd;
-      font-size: 17px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 14px 28px;
-      background: linear-gradient(135deg, #f3d47e, #b88b28);
-      color: #151515;
-      font-weight: bold;
-      border-radius: 4px;
-      margin-top: 28px;
-      transition: .3s;
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px #d8ae4355;
-    }
-
-    section {
-      padding: 85px 22px;
-      scroll-margin-top: 85px;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: auto;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .section-title h2 {
-      color: var(--gold);
-      font-size: clamp(27px, 4vw, 38px);
-      margin-bottom: 10px;
-    }
-
-    .section-title p {
-      color: var(--gray);
-    }
-
-    .about {
-      text-align: center;
-    }
-
-    .about p {
-      max-width: 850px;
-      margin: auto;
-      color: #ccc;
-      font-size: 17px;
-    }
-
-    .benefits {
-      background: #171717;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
-    }
-
-    .card {
-      background: #202020;
-      border: 1px solid #393939;
-      padding: 30px 24px;
-      border-radius: 8px;
-      transition: .3s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold);
-    }
-
-    .card h3 {
-      color: var(--gold);
-      margin-bottom: 12px;
-    }
-
-    .card p {
-      color: #bbb;
-      font-size: 14px;
-    }
-
-    .enroll {
-      background:
-        radial-gradient(ellipse at center, #392d16, #15120d 65%, #101010);
-      border-top: 1px solid #5b4821;
-      border-bottom: 1px solid #5b4821;
-    }
-
-    .enroll-intro {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-
-    .enroll-intro h2 {
-      color: var(--gold-light);
-      font-size: clamp(35px, 6vw, 52px);
-      letter-spacing: 2px;
-    }
-
-    .enroll-intro p {
-      color: #ddd;
-      margin-top: 12px;
-    }
-
-    .enroll-card {
-      background: #202020;
-      border: 1px solid #78602b;
-      border-radius: 10px;
-      padding: 35px 25px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .enroll-card h3 {
-      color: var(--gold);
-      font-size: 24px;
-      margin-bottom: 15px;
-    }
-
-    .enroll-card p {
-      color: #ccc;
-      font-size: 14px;
-      min-height: 48px;
-    }
-
-    .enroll-card .btn {
-      width: 100%;
-      max-width: 260px;
-    }
-
-    .gallery {
-      background: #171717;
-    }
-
-    .gallery-placeholder {
-      min-height: 180px;
-      border: 1px dashed #8b7138;
-      background: #202020;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 20px;
-      border-radius: 8px;
-      color: var(--gold-light);
-    }
-
-    .contact {
-      text-align: center;
-    }
-
-    .contact p {
-      color: #ccc;
-      margin: 12px 0;
-    }
-
-    footer {
-      padding: 30px 20px;
-      text-align: center;
-      background: #080808;
-      border-top: 1px solid #51401e;
-      color: #999;
-      font-size: 13px;
-    }
-
-    footer strong {
-      color: var(--gold);
-    }
-
-    @media(max-width: 700px) {
-      nav {
-        justify-content: center;
-      }
-
-      nav ul {
-        justify-content: center;
-        gap: 12px;
-      }
-
-      nav ul a {
-        font-size: 11px;
-      }
-
-      section {
-        padding: 65px 18px;
-      }
-
-      .hero {
-        min-height: 500px;
-      }
-    }
-  </style>
+  <!-- ARCHIVO DE ESTILOS CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header>
-  <nav>
-    
-<a href="#inicio" class="logo">
-  <img src="logotipo.jpg" alt="S.W.A.T. BODYGUARDS">
-</a>
+  <!-- ===== MENÚ DE NAVEGACIÓN ===== -->
+  <header>
+    <nav>
 
-    <ul>
-      <li><a href="#inicio">Inicio</a></li>
-      <li><a href="#nosotros">Nosotros</a></li>
-      <li><a href="#cursos">Cursos</a></li>
-      <li><a href="#inscripciones">Inscripciones</a></li>
-      <li><a href="#galeria">Galería</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-    </ul>
-  </nav>
-</header>
-
-<main>
-
-  <section class="hero" id="inicio">
-    <div class="hero-content">
-      <small>FORMACIÓN · DISCIPLINA · PROFESIONALISMO</small>
-      <h1>S.W.A.T.<br>BODYGUARDS</h1>
-      <p>
-        Academia de Seguridad Privada Ltda.
-        Bienvenidos a nuestro espacio institucional.
-        Conoce nuestros programas de formación y
-        encuentra el camino para iniciar tu capacitación.
-      </p>
-      <a href="#inscripciones" class="btn">INSCRÍBETE AQUÍ</a>
-    </div>
-  </section>
-
-  <section class="about" id="nosotros">
-    <div class="container">
-      <div class="section-title">
-        <h2>¿Quiénes somos?</h2>
-        <p>S.W.A.T. BODYGUARDS – Academia de Seguridad Privada Ltda.</p>
-      </div>
-      <p>
-        Somos una academia de seguridad privada.
-        En este espacio podrás conocer nuestra institución,
-        nuestros programas de formación, actividades y
-        opciones de inscripción.
-      </p>
-    </div>
-  </section>
-
-  <section class="benefits">
-    <div class="container">
-      <div class="section-title">
-        <h2>¿Por qué realizar nuestros cursos?</h2>
-        <p>Conoce las oportunidades de formación que ofrecemos.</p>
-      </div>
-
-      <div class="grid">
-        <article class="card">
-          <h3>Formación</h3>
-          <p>Conoce nuestros programas y sus contenidos.</p>
-        </article>
-
-        <article class="card">
-          <h3>Preparación</h3>
-          <p>Fortalece tus conocimientos y competencias.</p>
-        </article>
-
-        <article class="card">
-          <h3>Capacitación</h3>
-          <p>Encuentra el programa que se ajuste a tus objetivos.</p>
-        </article>
-
-        <article class="card">
-          <h3>Proyección</h3>
-          <p>Da un nuevo paso en tu desarrollo profesional.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="cursos">
-    <div class="container">
-      <div class="section-title">
-        <h2>Nuestros programas</h2>
-        <p>Conoce nuestras opciones de capacitación.</p>
-      </div>
-
-      <div class="grid">
-        <article class="card">
-          <h3>Curso Internacional</h3>
-          <p>Consulta la información del programa internacional.</p>
-        </article>
-
-        <article class="card">
-          <h3>Curso Avanzado</h3>
-          <p>Consulta la información del programa avanzado.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="enroll" id="inscripciones">
-    <div class="container">
-
-      <div class="enroll-intro">
-        <h2>¡INSCRÍBETE AQUÍ!</h2>
-        <p>
-          Comienza tu formación con S.W.A.T. BODYGUARDS.
-          Elige el programa que deseas realizar y
-          completa tu formulario de inscripción.
-        </p>
-      </div>
-
-      <div class="grid">
-
-        <article class="enroll-card">
-          <h3>CURSO INTERNACIONAL</h3>
-          <p>
-            ¿Deseas realizar el programa internacional?
-            Inscríbete aquí y completa tu información personal.
-          </p>
-          <a
-            href="https://docs.google.com/forms/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn">
-            INSCRÍBETE AQUÍ →
-          </a>
-        </article>
-
-        <article class="enroll-card">
-          <h3>CURSO AVANZADO</h3>
-          <p>
-            ¿Deseas realizar el programa avanzado?
-            Completa tu información en nuestro formulario.
-          </p>
-          <a
-            href="https://docs.google.com/forms/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn">
-            INSCRÍBETE AQUÍ →
-          </a>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="gallery" id="galeria">
-    <div class="container">
-      <div class="section-title">
-        <h2>Galería multimedia</h2>
-        <p>Conoce nuestras actividades a través de fotografías y videos.</p>
-      </div>
-
-      <div class="grid">
-        <div class="gallery-placeholder">
-          Fotografías institucionales
-        </div>
-        <div class="gallery-placeholder">
-          Videos de capacitación
-        </div>
-        <div class="gallery-placeholder">
-          Actividades de la academia
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contacto">
-    <div class="container">
-      <div class="section-title">
-        <h2>Contáctanos</h2>
-        <p>Estamos para brindarte información sobre nuestros programas.</p>
-      </div>
-
-      <p><strong>S.W.A.T. BODYGUARDS</strong></p>
-      <p>Academia de Seguridad Privada Ltda.</p>
-
-      <a
-        href="https://www.facebook.com/share/1EjVbWwNDk/?mibextid=wwXIfr"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn">
-        VISITAR FACEBOOK
+      <a href="#inicio" class="logo">
+        <img src="logotipo.jpg" alt="S.W.A.T. BODYGUARDS">
       </a>
-    </div>
-  </section>
 
-</main>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#cursos">Cursos</a></li>
+        <li><a href="#inscripciones">Inscripciones</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
 
-<footer>
-  <p><strong>S.W.A.T. BODYGUARDS</strong></p>
-  <p>Academia de Seguridad Privada Ltda.</p>
-  <p>© 2026 - Todos los derechos reservados.</p>
-</footer>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== ENCABEZADO PRINCIPAL ===== -->
+    <section class="hero" id="inicio">
+
+      <div class="hero-content">
+
+        <small>FORMACIÓN · DISCIPLINA · PROFESIONALISMO</small>
+
+        <h1>S.W.A.T.<br>BODYGUARDS</h1>
+
+        <p>
+          Academia de Seguridad Privada Ltda.
+          Bienvenidos a nuestro espacio institucional.
+          Conoce nuestros programas de formación y
+          encuentra el camino para iniciar tu capacitación.
+        </p>
+
+        <a href="#inscripciones" class="btn">
+          INSCRÍBETE AQUÍ
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- ===== QUIÉNES SOMOS ===== -->
+    <section class="about" id="nosotros">
+
+      <div class="container">
+
+        <div class="section-title">
+          <h2>¿Quiénes somos?</h2>
+          <p>S.W.A.T. BODYGUARDS – Academia de Seguridad Privada Ltda.</p>
+        </div>
+
+        <p>
+          Somos una academia de seguridad privada.
+          En este espacio podrás conocer nuestra institución,
+          nuestros programas de formación, actividades y
+          opciones de inscripción.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- ===== BENEFICIOS ===== -->
+    <section class="benefits">
+
+      <div class="container">
+
+        <div class="section-title">
+          <h2>¿Por qué realizar nuestros cursos?</h2>
+          <p>Conoce las oportunidades de formación que ofrecemos.</p>
+        </div>
+
+        <div class="grid">
+
+          <article class="card">
+            <h3>Formación</h3>
+            <p>Conoce nuestros programas y sus contenidos.</p>
+          </article>
+
+          <article class="card">
+            <h3>Preparación</h3>
+            <p>Fortalece tus conocimientos y competencias.</p>
+          </article>
+
+          <article class="card">
+            <h3>Capacitación</h3>
+            <p>Encuentra el programa que se ajuste a tus objetivos.</p>
+          </article>
+
+          <article class="card">
+            <h3>Proyección</h3>
+            <p>Da un nuevo paso en tu desarrollo profesional.</p>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===== CURSOS ===== -->
+    <section id="cursos">
+
+      <div class="container">
+
+        <div class="section-title">
+          <h2>Nuestros programas</h2>
+          <p>Conoce nuestras opciones de capacitación.</p>
+        </div>
+
+        <div class="grid">
+
+          <article class="card">
+            <h3>Curso Internacional</h3>
+            <p>Consulta la información del programa internacional.</p>
+          </article>
+
+          <article class="card">
+            <h3>Curso Avanzado</h3>
+            <p>Consulta la información del programa avanzado.</p>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===== INSCRIPCIONES ===== -->
+    <section class="enroll" id="inscripciones">
+
+      <div class="container">
+
+        <div class="enroll-intro">
+
+          <h2>¡INSCRÍBETE AQUÍ!</h2>
+
+          <p>
+            Comienza tu formación con S.W.A.T. BODYGUARDS.
+            Elige el programa que deseas realizar y
+            completa tu formulario de inscripción.
+          </p>
+
+        </div>
+
+        <div class="grid">
+
+          <article class="enroll-card">
+
+            <h3>CURSO INTERNACIONAL</h3>
+
+            <p>
+              ¿Deseas realizar el programa internacional?
+              Inscríbete aquí y completa tu información personal.
+            </p>
+
+            <a
+              href="https://docs.google.com/forms/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn">
+              INSCRÍBETE AQUÍ →
+            </a>
+
+          </article>
+
+          <article class="enroll-card">
+
+            <h3>CURSO AVANZADO</h3>
+
+            <p>
+              ¿Deseas realizar el programa avanzado?
+              Completa tu información en nuestro formulario.
+            </p>
+
+            <a
+              href="https://docs.google.com/forms/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn">
+              INSCRÍBETE AQUÍ →
+            </a>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===== GALERÍA ===== -->
+    <section class="gallery" id="galeria">
+
+      <div class="container">
+
+        <div class="section-title">
+          <h2>Galería multimedia</h2>
+          <p>Conoce nuestras actividades a través de fotografías y videos.</p>
+        </div>
+
+        <div class="grid">
+
+          <div class="gallery-placeholder">
+            Fotografías institucionales
+          </div>
+
+          <div class="gallery-placeholder">
+            Videos de capacitación
+          </div>
+
+          <div class="gallery-placeholder">
+            Actividades de la academia
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section class="contact" id="contacto">
+
+      <div class="container">
+
+        <div class="section-title">
+          <h2>Contáctanos</h2>
+          <p>Estamos para brindarte información sobre nuestros programas.</p>
+        </div>
+
+        <p><strong>S.W.A.T. BODYGUARDS</strong></p>
+        <p>Academia de Seguridad Privada Ltda.</p>
+
+        <a
+          href="https://www.facebook.com/share/1EjVbWwNDk/?mibextid=wwXIfr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn">
+          VISITAR FACEBOOK
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer>
+
+    <p><strong>S.W.A.T. BODYGUARDS</strong></p>
+    <p>Academia de Seguridad Privada Ltda.</p>
+    <p>© 2026 - Todos los derechos reservados.</p>
+
+  </footer>
 
 </body>
 </html>
