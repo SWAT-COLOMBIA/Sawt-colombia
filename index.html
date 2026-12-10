@@ -1349,69 +1349,82 @@
 
   </main>
 
-  <!-- ===== PIE DE PÁGINA ===== -->
-  <footer>
-
+<!-- ===== PIE DE PÁGINA ===== -->
+<footer>
     <p><strong>S.W.A.T. BODYGUARDS</strong></p>
     <p>Academia de Seguridad Privada Ltda.</p>
     <p>© 2026 - Todos los derechos reservados.</p>
+</footer>
 
-  </footer>
-
-</body>
-  
-    <!-- JAVASCRIPT DE VIDEOS -->
-    
+<!-- ===== JAVASCRIPT DE VIDEOS ===== -->
 <script>
-const videoModal = document.getElementById("videoModal");
-const expandedVideo = document.getElementById("expandedVideo");
-const videoClose = document.getElementById("videoClose");
+document.addEventListener("DOMContentLoaded", function () {
 
-document.querySelectorAll(".video-open").forEach(button => {
+    const videoModal = document.getElementById("videoModal");
+    const expandedVideo = document.getElementById("expandedVideo");
+    const videoClose = document.getElementById("videoClose");
 
-    button.addEventListener("click", () => {
+    if (videoModal && expandedVideo && videoClose) {
 
-        const videoPath = button.dataset.video;
+        document.querySelectorAll(".video-open").forEach(button => {
 
-        expandedVideo.src = videoPath;
-        expandedVideo.muted = false;
+            button.addEventListener("click", () => {
 
-        videoModal.showModal();
+                const videoPath = button.dataset.video;
 
-        expandedVideo.play().catch(() => {
-            // Si el navegador bloquea la reproducción,
-            // el visitante puede pulsar Play.
+                expandedVideo.src = videoPath;
+                expandedVideo.muted = false;
+
+                videoModal.showModal();
+
+                expandedVideo.play().catch(() => {
+                    console.log("Pulsa reproducir para iniciar el video.");
+                });
+
+            });
+
         });
 
+        function closeExpandedVideo() {
+            expandedVideo.pause();
+            expandedVideo.removeAttribute("src");
+            expandedVideo.load();
+
+            if (videoModal.open) {
+                videoModal.close();
+            }
+        }
+
+        videoClose.addEventListener("click", closeExpandedVideo);
+
+        videoModal.addEventListener("click", event => {
+            if (event.target === videoModal) {
+                closeExpandedVideo();
+            }
+        });
+
+        videoModal.addEventListener("close", () => {
+            expandedVideo.pause();
+            expandedVideo.removeAttribute("src");
+            expandedVideo.load();
+        });
+    }
+
+    // Cerrar el menú móvil al seleccionar una sección
+    const menuToggle = document.getElementById("menu-toggle");
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+        link.addEventListener("click", () => {
+            if (menuToggle) {
+                menuToggle.checked = false;
+            }
+        });
     });
 
 });
-
-function closeExpandedVideo() {
-    expandedVideo.pause();
-    expandedVideo.removeAttribute("src");
-    expandedVideo.load();
-    videoModal.close();
-}
-
-videoClose.addEventListener("click", closeExpandedVideo);
-
-videoModal.addEventListener("click", event => {
-    if (event.target === videoModal) {
-        closeExpandedVideo();
-    }
-});
-
-videoModal.addEventListener("close", () => {
-    expandedVideo.pause();
-    expandedVideo.removeAttribute("src");
-    expandedVideo.load();
-});
 </script>
-
 
 </body>
 </html>
-
 
 
