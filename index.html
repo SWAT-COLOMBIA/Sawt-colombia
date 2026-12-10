@@ -452,5 +452,60 @@
   </footer>
 
 </body>
+  
+    <!-- JAVASCRIPT DE VIDEOS -->
+    <script>
+    
+<script>
+const videoModal = document.getElementById("videoModal");
+const expandedVideo = document.getElementById("expandedVideo");
+const videoClose = document.getElementById("videoClose");
+
+document.querySelectorAll(".video-open").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const videoPath = button.dataset.video;
+
+        expandedVideo.src = videoPath;
+        expandedVideo.muted = false;
+
+        videoModal.showModal();
+
+        expandedVideo.play().catch(() => {
+            // Si el navegador bloquea la reproducción,
+            // el visitante puede pulsar Play.
+        });
+
+    });
+
+});
+
+function closeExpandedVideo() {
+    expandedVideo.pause();
+    expandedVideo.removeAttribute("src");
+    expandedVideo.load();
+    videoModal.close();
+}
+
+videoClose.addEventListener("click", closeExpandedVideo);
+
+videoModal.addEventListener("click", event => {
+    if (event.target === videoModal) {
+        closeExpandedVideo();
+    }
+});
+
+videoModal.addEventListener("close", () => {
+    expandedVideo.pause();
+    expandedVideo.removeAttribute("src");
+    expandedVideo.load();
+});
+</script>
+
+
+</body>
+</html>
+
 </html>
 
