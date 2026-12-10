@@ -1115,42 +1115,110 @@ section {
 
 
 
-/* =====================================
-   BENEFICIOS CON VIDEOS - SWAT
-===================================== */
+
+/* ==========================================
+   S.W.A.T. BODYGUARDS
+   BENEFICIOS - FUTURISTIC VIDEO EXPERIENCE
+========================================== */
 
 .benefits {
-    padding: 100px 25px;
-    background: #0b0b0b;
+    position: relative;
+    isolation: isolate;
+    padding: 115px 25px;
+    overflow: hidden;
     color: #fff;
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(214,170,75,.11), transparent 35%),
+        radial-gradient(ellipse at 85% 85%, rgba(0,160,255,.055), transparent 35%),
+        linear-gradient(145deg, #080808, #121212 50%, #050505);
+}
+
+.benefits::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .11;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(214,170,75,.17) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(214,170,75,.17) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+}
+
+/* ENCABEZADO */
+
+.benefits .container {
+    position: relative;
+    z-index: 1;
 }
 
 .benefits-label {
     display: block;
-    color: #d6aa4b;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 4px;
     margin-bottom: 15px;
+    color: #e4bd65;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-align: center;
 }
+
+.benefits h2 {
+    margin: 15px 0;
+    color: #fff;
+    font-size: clamp(34px, 5vw, 58px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 1px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.benefits h2 span {
+    color: #e4bd65;
+    text-shadow: 0 0 25px rgba(214,170,75,.25);
+}
+
+.benefits .section-description {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* CUADRÍCULA */
 
 .benefits-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 22px;
-    margin-top: 50px;
+    margin-top: 55px;
 }
 
+/* TARJETAS */
+
 .benefit-card {
-    background: #151515;
-    border: 1px solid rgba(214, 170, 75, 0.25);
+    position: relative;
+    min-width: 0;
     overflow: hidden;
-    transition: transform .35s ease, border-color .35s ease;
+    border: 1px solid rgba(214,170,75,.28);
+    border-radius: 10px;
+    background:
+        linear-gradient(150deg, rgba(214,170,75,.055), transparent 45%),
+        linear-gradient(145deg, #191919, #080808);
+    box-shadow: 0 15px 40px rgba(0,0,0,.4);
+    transition: transform .4s ease, border-color .4s ease, box-shadow .4s ease;
 }
 
 .benefit-card:hover {
-    transform: translateY(-8px);
-    border-color: #d6aa4b;
+    transform: translateY(-9px);
+    border-color: #e4bd65;
+    box-shadow:
+        0 22px 50px rgba(0,0,0,.65),
+        0 0 25px rgba(214,170,75,.12);
 }
 
 /* VIDEO DE CADA TARJETA */
@@ -1160,119 +1228,151 @@ section {
     width: 100%;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    background: #050505;
+    border-bottom: 1px solid rgba(214,170,75,.3);
+    background: #030303;
 }
 
 .benefit-video video {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
+    transition: transform .7s ease;
 }
+
+.benefit-card:hover .benefit-video video {
+    transform: scale(1.06);
+}
+
+/* CAPA DE REPRODUCCIÓN */
 
 .video-open {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-    background: rgba(0, 0, 0, 0.12);
-    color: white;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    border: none;
+    color: #fff;
+    background: rgba(0,0,0,.22);
     cursor: pointer;
-    transition: background .3s ease;
-}
-
-.video-open span {
-    width: 55px;
-    height: 55px;
-    display: grid;
-    place-items: center;
-    padding-left: 4px;
-    border: 2px solid #e4bd65;
-    border-radius: 50%;
-    color: #e4bd65;
-    font-size: 21px;
-    background: rgba(0, 0, 0, .65);
-}
-
-.video-open small {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 2px;
+    transition: background .35s ease;
 }
 
 .video-open:hover {
-    background: rgba(0, 0, 0, 0.42);
+    background: rgba(0,0,0,.5);
 }
 
-/* TEXTO DE LAS TARJETAS */
+.video-open span {
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    padding-left: 4px;
+    border: 1px solid #e4bd65;
+    border-radius: 50%;
+    color: #e4bd65;
+    background: rgba(0,0,0,.72);
+    font-size: 23px;
+    box-shadow: 0 0 25px rgba(214,170,75,.2);
+    transition: .35s ease;
+}
+
+.video-open:hover span {
+    transform: scale(1.13);
+    color: #080808;
+    background: #e4bd65;
+    box-shadow: 0 0 35px rgba(214,170,75,.5);
+}
+
+.video-open small {
+    color: #fff;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 8px #000;
+}
+
+/* INFORMACIÓN */
 
 .benefit-content {
-    padding: 25px 22px 30px;
+    position: relative;
+    padding: 27px 23px 30px;
 }
 
 .benefit-number {
-    color: #d6aa4b;
-    font-size: 12px;
+    display: inline-block;
+    padding: 6px 9px;
+    border: 1px solid rgba(214,170,75,.35);
+    border-radius: 3px;
+    color: #e4bd65;
+    background: rgba(214,170,75,.07);
+    font-size: 9px;
     font-weight: 900;
     letter-spacing: 2px;
 }
 
 .benefit-content h3 {
+    margin: 16px 0 11px;
     color: #fff;
-    font-size: 23px;
-    margin: 12px 0;
+    font-size: clamp(19px, 2vw, 23px);
+    font-weight: 900;
+    letter-spacing: .5px;
+    text-transform: uppercase;
 }
 
 .benefit-content p {
-    color: #bdbdbd;
-    font-size: 14px;
-    line-height: 1.7;
+    margin: 0;
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
 }
 
-/* VISOR AMPLIADO */
+/* DETALLE INFERIOR DE TARJETAS */
 
-.video-modal {
-    width: min(1000px, 92vw);
-    max-width: none;
-    padding: 0;
-    border: 1px solid #d6aa4b;
-    background: #050505;
-    overflow: visible;
+.benefit-content::after {
+    content: "";
+    display: block;
+    width: 35px;
+    height: 2px;
+    margin-top: 20px;
+    background: #d6aa4b;
+    box-shadow: 0 0 10px rgba(214,170,75,.4);
+    transition: width .35s ease;
 }
 
-.video-modal::backdrop {
-    background: rgba(0, 0, 0, .92);
-    backdrop-filter: blur(8px);
+.benefit-card:hover .benefit-content::after {
+    width: 85px;
 }
 
-/* VISOR AMPLIADO */
+/* ==========================================
+   VISOR AMPLIADO DE VIDEOS
+========================================== */
 
 .video-modal {
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-
     width: min(1000px, 92vw);
     max-width: 92vw;
     max-height: 90vh;
-
     margin: 0;
     padding: 0;
-    border: 1px solid #d6aa4b;
-    background: #050505;
     overflow: visible;
+    border: 1px solid #d6aa4b;
+    border-radius: 8px;
+    background: #050505;
+    box-shadow: 0 25px 90px rgba(0,0,0,.8);
 }
 
 .video-modal::backdrop {
-    background: rgba(0, 0, 0, .92);
-    backdrop-filter: blur(8px);
+    background: rgba(0,0,0,.92);
+    backdrop-filter: blur(9px);
 }
 
 .video-modal video {
@@ -1281,19 +1381,30 @@ section {
     max-height: 82vh;
     object-fit: contain;
     background: #000;
+    border-radius: 7px;
 }
 
 .video-close {
     position: absolute;
-    top: -45px;
+    top: -48px;
     right: 0;
-    width: 38px;
-    height: 38px;
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
     border: 1px solid #d6aa4b;
-    background: #111;
+    border-radius: 5px;
     color: #e4bd65;
+    background: #111;
     font-size: 27px;
     cursor: pointer;
+    transition: .3s ease;
+}
+
+.video-close:hover {
+    color: #080808;
+    background: #e4bd65;
+    transform: rotate(90deg);
 }
 
 /* TABLETAS */
@@ -1301,6 +1412,11 @@ section {
 @media (max-width: 1000px) {
     .benefits-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+    }
+
+    .benefit-content h3 {
+        font-size: 22px;
     }
 }
 
@@ -1308,19 +1424,44 @@ section {
 
 @media (max-width: 550px) {
     .benefits {
-        padding: 70px 18px;
+        padding: 75px 17px;
     }
 
     .benefits-grid {
         grid-template-columns: 1fr;
         gap: 25px;
+        margin-top: 38px;
     }
 
     .benefit-content {
-        padding: 22px;
+        padding: 24px 21px;
+    }
+
+    .benefit-content h3 {
+        font-size: 22px;
+    }
+
+    .video-open span {
+        width: 56px;
+        height: 56px;
+    }
+
+    .video-close {
+        top: -45px;
     }
 }
 
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+    .benefit-card,
+    .benefit-video video,
+    .video-open,
+    .video-open span,
+    .video-close {
+        transition: none;
+    }
+}
 
 
 
