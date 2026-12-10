@@ -1,1 +1,746 @@
 
+/* ==================================================
+   S.W.A.T. BODYGUARDS
+   DISEÑO INSTITUCIONAL PREMIUM
+   ================================================== */
+
+/* FUENTES */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+
+/* VARIABLES DE DISEÑO */
+:root {
+  --gold: #d4af37;
+  --gold-light: #f5d77b;
+  --gold-dark: #96721e;
+
+  --black: #080a0d;
+  --dark: #101317;
+  --dark-card: #151a20;
+  --dark-hover: #1c2229;
+
+  --white: #f5f5f5;
+  --gray: #aab0b8;
+
+  --border: rgba(212, 175, 55, 0.22);
+  --shadow: 0 15px 40px rgba(0,0,0,.35);
+}
+
+
+/* REINICIO GENERAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+html {
+  scroll-padding-top: 100px;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+
+/* ==================================================
+   MENÚ DE NAVEGACIÓN
+   ================================================== */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(8, 10, 13, .96);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 5px 25px rgba(0,0,0,.25);
+}
+
+nav {
+  max-width: 1250px;
+  min-height: 85px;
+  margin: auto;
+  padding: 12px 30px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo img {
+  width: 105px;
+  height: 65px;
+  object-fit: contain;
+  transition: .3s ease;
+}
+
+.logo:hover img {
+  transform: scale(1.05);
+}
+
+nav ul {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+  gap: 27px;
+  flex-wrap: wrap;
+}
+
+nav ul a {
+  position: relative;
+  color: #e5e5e5;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color .3s ease;
+}
+
+nav ul a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width .3s ease;
+}
+
+nav ul a:hover {
+  color: var(--gold-light);
+}
+
+nav ul a:hover::after {
+  width: 100%;
+}
+
+
+/* ==================================================
+   PRESENTACIÓN PRINCIPAL
+   ================================================== */
+
+.hero {
+  position: relative;
+  min-height: 650px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 100px 25px;
+  text-align: center;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      rgba(5, 7, 10, .73),
+      rgba(5, 7, 10, .86)
+    ),
+    url("banner.jpeg") center center / cover no-repeat;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(212,175,55,.15),
+      transparent 65%
+    );
+
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 950px;
+  animation: aparecer 1s ease both;
+}
+
+.hero small {
+  display: inline-block;
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(65px, 10vw, 115px);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: 4px;
+
+  margin: 20px 0 25px;
+
+  color: var(--gold-light);
+
+  text-shadow:
+    0 3px 15px rgba(212,175,55,.2),
+    0 8px 30px rgba(0,0,0,.7);
+}
+
+.hero p {
+  max-width: 720px;
+  margin: auto;
+  color: #e1e1e1;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+
+/* ==================================================
+   BOTONES
+   ================================================== */
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 15px 32px;
+  margin-top: 30px;
+
+  background: linear-gradient(
+    135deg,
+    var(--gold-light),
+    var(--gold),
+    var(--gold-dark)
+  );
+
+  color: #101010;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+
+  border: 1px solid var(--gold-light);
+  border-radius: 5px;
+
+  box-shadow: 0 8px 25px rgba(212,175,55,.15);
+
+  transition: all .3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(212,175,55,.3);
+  background: linear-gradient(
+    135deg,
+    #fff0ad,
+    var(--gold-light)
+  );
+}
+
+
+/* ==================================================
+   SECCIONES GENERALES
+   ================================================== */
+
+section {
+  padding: 100px 25px;
+  scroll-margin-top: 95px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-title h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  color: var(--gold-light);
+  font-size: clamp(36px, 5vw, 50px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.section-title p {
+  color: var(--gray);
+  font-size: 14px;
+}
+
+
+/* ==================================================
+   QUIÉNES SOMOS
+   ================================================== */
+
+.about {
+  text-align: center;
+  background: var(--black);
+}
+
+.about p {
+  max-width: 850px;
+  margin: auto;
+  color: #c5c9ce;
+  font-size: 16px;
+  line-height: 2;
+}
+
+
+/* ==================================================
+   BENEFICIOS
+   ================================================== */
+
+.benefits {
+  background:
+    linear-gradient(145deg, #101419, #0a0c0f);
+  border-top: 1px solid rgba(255,255,255,.04);
+  border-bottom: 1px solid rgba(255,255,255,.04);
+}
+
+
+/* CUADRÍCULAS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(230px, 1fr)
+  );
+  gap: 25px;
+}
+
+
+/* TARJETAS */
+.card {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    #191f25,
+    #11161b
+  );
+
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 10px;
+
+  padding: 35px 28px;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+
+  overflow: hidden;
+  transition: all .35s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45px;
+  height: 3px;
+  background: var(--gold);
+  transition: width .35s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold-dark);
+  box-shadow: 0 18px 35px rgba(0,0,0,.35);
+}
+
+.card:hover::before {
+  width: 100%;
+}
+
+.card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  color: var(--gold-light);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: #b8bec5;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+
+/* ==================================================
+   CURSOS
+   ================================================== */
+
+#cursos {
+  background:
+    radial-gradient(
+      ellipse at top,
+      #19170f,
+      #080a0d 70%
+    );
+}
+
+
+/* ==================================================
+   INSCRIPCIONES
+   ================================================== */
+
+.enroll {
+  position: relative;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #292315 0%,
+      #11110e 55%,
+      #080a0d 100%
+    );
+
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.enroll-intro {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.enroll-intro h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  color: var(--gold-light);
+  font-size: clamp(45px, 7vw, 65px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  line-height: 1.1;
+}
+
+.enroll-intro p {
+  max-width: 720px;
+  margin: 18px auto 0;
+  color: #d1d1d1;
+  font-size: 15px;
+}
+
+.enroll-card {
+  background: linear-gradient(
+    145deg,
+    #1b2025,
+    #111519
+  );
+
+  border: 1px solid rgba(212,175,55,.35);
+  border-radius: 12px;
+
+  padding: 42px 30px;
+
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  box-shadow: 0 15px 35px rgba(0,0,0,.3);
+
+  transition: all .35s ease;
+}
+
+.enroll-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: 0 20px 40px rgba(212,175,55,.12);
+}
+
+.enroll-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  color: var(--gold-light);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.enroll-card p {
+  color: #bdc2c8;
+  font-size: 13px;
+  line-height: 1.9;
+  min-height: 65px;
+}
+
+.enroll-card .btn {
+  width: 100%;
+  max-width: 280px;
+}
+
+
+/* ==================================================
+   GALERÍA
+   ================================================== */
+
+.gallery {
+  background: #101419;
+}
+
+.gallery-placeholder {
+  min-height: 210px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 25px;
+  text-align: center;
+
+  color: var(--gold-light);
+  font-size: 14px;
+  font-weight: 700;
+
+  background: linear-gradient(
+    145deg,
+    #1b2025,
+    #11161b
+  );
+
+  border: 1px dashed rgba(212,175,55,.5);
+  border-radius: 10px;
+
+  transition: all .3s ease;
+}
+
+.gallery-placeholder:hover {
+  border-color: var(--gold);
+  background: #20262d;
+  transform: translateY(-5px);
+}
+
+
+/* ==================================================
+   CONTACTO
+   ================================================== */
+
+.contact {
+  text-align: center;
+  background: #090b0e;
+}
+
+.contact p {
+  color: #c2c7cd;
+  margin: 12px 0;
+  font-size: 15px;
+}
+
+.contact strong {
+  color: var(--gold-light);
+  font-size: 18px;
+}
+
+
+/* ==================================================
+   PIE DE PÁGINA
+   ================================================== */
+
+footer {
+  padding: 40px 20px;
+  text-align: center;
+
+  background: #050608;
+  border-top: 1px solid var(--border);
+
+  color: #858b92;
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer strong {
+  color: var(--gold);
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+
+/* ==================================================
+   ANIMACIONES
+   ================================================== */
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ==================================================
+   TABLETAS
+   ================================================== */
+
+@media (max-width: 900px) {
+
+  nav {
+    justify-content: center;
+    padding: 15px 20px;
+  }
+
+  nav ul {
+    gap: 18px;
+  }
+
+  .hero {
+    min-height: 560px;
+  }
+
+  section {
+    padding: 80px 22px;
+  }
+
+}
+
+
+/* ==================================================
+   CELULARES
+   ================================================== */
+
+@media (max-width: 600px) {
+
+  nav {
+    gap: 12px;
+  }
+
+  .logo img {
+    width: 90px;
+    height: 55px;
+  }
+
+  nav ul {
+    gap: 12px 16px;
+  }
+
+  nav ul a {
+    font-size: 10px;
+    letter-spacing: .5px;
+  }
+
+  .hero {
+    min-height: 540px;
+    padding: 75px 20px;
+
+    background-position: center;
+  }
+
+  .hero small {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .hero h1 {
+    font-size: clamp(55px, 15vw, 78px);
+    letter-spacing: 2px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .btn {
+    padding: 14px 22px;
+    font-size: 11px;
+  }
+
+  section {
+    padding: 70px 18px;
+  }
+
+  .section-title {
+    margin-bottom: 38px;
+  }
+
+  .section-title h2 {
+    font-size: 36px;
+  }
+
+  .section-title p {
+    font-size: 12px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .card {
+    padding: 28px 23px;
+  }
+
+  .enroll-intro h2 {
+    font-size: 43px;
+  }
+
+  .enroll-card {
+    padding: 32px 22px;
+  }
+
+  .enroll-card h3 {
+    font-size: 27px;
+  }
+
+  .gallery-placeholder {
+    min-height: 160px;
+  }
+
+}
+
+
+/* ==================================================
+   ACCESIBILIDAD
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
