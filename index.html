@@ -16,25 +16,49 @@
 
 <body>
 
-  <!-- ===== MENÚ DE NAVEGACIÓN ===== -->
-  <header>
-    <nav>
+  
+<!-- MENÚ DE NAVEGACIÓN SWAT -->
+<header class="site-header">
 
-      <a href="#inicio" class="logo">
-        <img src="logotipo.jpg" alt="S.W.A.T. BODYGUARDS">
-      </a>
+    <nav class="swat-nav">
 
-      <ul>
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#nosotros">Nosotros</a></li>
-        <li><a href="#cursos">Cursos</a></li>
-        <li><a href="#inscripciones">Inscripciones</a></li>
-        <li><a href="#galeria">Galería</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
+        <!-- LOGOTIPO -->
+        <a href="#inicio" class="swat-brand">
+            <img src="logotipo.jpg" alt="S.W.A.T. BODYGUARDS">
+            <span>
+                <strong>S.W.A.T.</strong>
+                <small>BODYGUARDS</small>
+            </span>
+        </a>
+
+        <!-- CONTROL DEL MENÚ MÓVIL -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+        <label for="menu-toggle" class="menu-icon" aria-label="Abrir menú">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <!-- ENLACES -->
+        <ul class="nav-links">
+            <li><a href="#inicio" class="nav-link active">INICIO</a></li>
+            <li><a href="#nosotros" class="nav-link">NOSOTROS</a></li>
+            <li><a href="#cursos" class="nav-link">CURSOS</a></li>
+            <li><a href="#galeria" class="nav-link">GALERÍA</a></li>
+            <li><a href="#contacto" class="nav-link">CONTACTO</a></li>
+            <li>
+                <a href="#inscripciones" class="nav-enroll">
+                    INSCRIPCIONES <span>↗</span>
+                </a>
+            </li>
+        </ul>
 
     </nav>
-  </header>
+
+</header>
+<!-- FIN MENÚ SWAT -->
+
 
   <main>
 
