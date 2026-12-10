@@ -59,87 +59,270 @@ img {
 }
 
 
-/* ==================================================
-   MENÚ DE NAVEGACIÓN
-   ================================================== */
 
-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: rgba(8, 10, 13, .96);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 5px 25px rgba(0,0,0,.25);
+/* =========================================
+   NAVEGACIÓN PREMIUM - SWAT BODYGUARDS
+========================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    padding: 0;
+    background: rgba(8, 8, 8, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(214, 170, 75, 0.35);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
 }
 
-nav {
-  max-width: 1250px;
-  min-height: 85px;
-  margin: auto;
-  padding: 12px 30px;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-  flex-wrap: wrap;
+.swat-nav {
+    width: min(1400px, 94%);
+    min-height: 88px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
+/* LOGOTIPO Y MARCA */
+
+.swat-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+    flex-shrink: 0;
 }
 
-.logo img {
-  width: 105px;
-  height: 65px;
-  object-fit: contain;
-  transition: .3s ease;
+.swat-brand img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px rgba(214, 170, 75, 0.18));
 }
 
-.logo:hover img {
-  transform: scale(1.05);
+.swat-brand span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
 }
 
-nav ul {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  list-style: none;
-  gap: 27px;
-  flex-wrap: wrap;
+.swat-brand strong {
+    color: #e2bd70;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 2px;
 }
 
-nav ul a {
-  position: relative;
-  color: #e5e5e5;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  transition: color .3s ease;
+.swat-brand small {
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-top: 6px;
 }
 
-nav ul a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -8px;
-  width: 0;
-  height: 2px;
-  background: var(--gold);
-  transition: width .3s ease;
+/* ENLACES DE NAVEGACIÓN */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-nav ul a:hover {
-  color: var(--gold-light);
+.nav-links li {
+    margin: 0;
+    padding: 0;
 }
 
-nav ul a:hover::after {
-  width: 100%;
+.nav-link {
+    position: relative;
+    display: inline-block;
+    padding: 12px 13px;
+    color: #e6e6e6;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-decoration: none;
+    transition: color 0.3s ease;
 }
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 13px;
+    right: 13px;
+    bottom: 3px;
+    height: 2px;
+    background: #d6aa4b;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #e4bd65;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: scaleX(1);
+}
+
+/* BOTÓN DE INSCRIPCIONES */
+
+.nav-enroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 19px;
+    margin-left: 8px;
+    background: linear-gradient(135deg, #e8c77f, #bd8b32);
+    color: #111;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    text-decoration: none;
+    border: 1px solid #e8c77f;
+    transition: all 0.3s ease;
+}
+
+.nav-enroll span {
+    font-size: 17px;
+}
+
+.nav-enroll:hover {
+    background: #fff;
+    border-color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(214, 170, 75, 0.25);
+}
+
+/* MENÚ HAMBURGUESA */
+
+.menu-toggle {
+    display: none;
+}
+
+.menu-icon {
+    display: none;
+    cursor: pointer;
+}
+
+/* TABLETAS Y CELULARES */
+
+@media (max-width: 900px) {
+
+    .swat-nav {
+        min-height: 78px;
+        width: 92%;
+    }
+
+    .menu-icon {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        width: 44px;
+        height: 44px;
+        padding: 9px;
+        border: 1px solid rgba(214, 170, 75, 0.45);
+    }
+
+    .menu-icon span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background: #e4bd65;
+        transition: all 0.3s ease;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 15px 5% 25px;
+        background: rgba(8, 8, 8, 0.98);
+        border-top: 1px solid rgba(214, 170, 75, 0.25);
+        border-bottom: 1px solid rgba(214, 170, 75, 0.35);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .menu-toggle:checked ~ .nav-links {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 16px 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .nav-enroll {
+        display: flex;
+        justify-content: center;
+        margin: 18px 0 0;
+        padding: 16px;
+    }
+
+    /* Animación de las tres líneas */
+    .menu-toggle:checked + .menu-icon span:first-child {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-toggle:checked + .menu-icon span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle:checked + .menu-icon span:last-child {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+/* AJUSTES PARA PANTALLAS PEQUEÑAS */
+
+@media (max-width: 480px) {
+
+    .swat-brand img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .swat-brand strong {
+        font-size: 20px;
+    }
+
+    .swat-brand small {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .swat-nav {
+        min-height: 70px;
+    }
+}
+
 
 
 /* =====================================
