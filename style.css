@@ -1931,6 +1931,176 @@ section {
 }
 
 
+/* ==========================================
+   GALERÍA DE VIDEOS - MEDIA EXPERIENCE
+========================================== */
+
+.gallery-video-item {
+    padding: 12px;
+    border: 1px solid rgba(214,170,75,.3);
+    border-radius: 14px;
+    background:
+        linear-gradient(145deg, #171717, #070707);
+    box-shadow: 0 15px 40px rgba(0,0,0,.5);
+    transition: .4s ease;
+}
+
+.gallery-video-item:hover {
+    transform: translateY(-8px);
+    border-color: #e4bd65;
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.7),
+        0 0 25px rgba(214,170,75,.17);
+}
+
+.gallery-video-frame {
+    position: relative;
+    padding: 5px;
+    overflow: hidden;
+    border: 1px solid rgba(214,170,75,.4);
+    border-radius: 9px;
+    background:
+        radial-gradient(circle at center, #252017, #050505 75%);
+}
+
+.gallery-video-frame video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 5px;
+    background: transparent;
+}
+
+/* IDENTIFICADOR DEL VIDEO */
+
+.video-index {
+    position: absolute;
+    z-index: 2;
+    top: 15px;
+    left: 16px;
+    padding: 7px 11px;
+    border: 1px solid rgba(214,170,75,.5);
+    border-radius: 4px;
+    color: #f3d58c;
+    background: rgba(0,0,0,.75);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    pointer-events: none;
+}
+
+/* ESTADO INSTITUCIONAL */
+
+.video-status {
+    position: absolute;
+    z-index: 2;
+    right: 15px;
+    bottom: 48px;
+    padding: 7px 10px;
+    border-radius: 3px;
+    color: #e4bd65;
+    background: rgba(0,0,0,.8);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    pointer-events: none;
+}
+
+/* ESQUINAS TECNOLÓGICAS */
+
+.video-corner {
+    position: absolute;
+    z-index: 3;
+    width: 30px;
+    height: 30px;
+    border-color: #e4bd65;
+    border-style: solid;
+    pointer-events: none;
+}
+
+.video-corner-top {
+    top: 0;
+    left: 0;
+    border-width: 2px 0 0 2px;
+}
+
+.video-corner-bottom {
+    right: 0;
+    bottom: 0;
+    border-width: 0 2px 2px 0;
+}
+
+/* INFORMACIÓN */
+
+.gallery-video-info {
+    padding: 20px 10px 12px;
+}
+
+.gallery-video-info > span {
+    color: #c49b4c;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.gallery-video-info h4 {
+    margin: 10px 0;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.gallery-video-info p {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* BRILLO AL PASAR EL CURSOR */
+
+.gallery-video-frame::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(
+        100deg,
+        transparent,
+        rgba(255,225,155,.08),
+        transparent
+    );
+    transition: left .8s ease;
+}
+
+.gallery-video-item:hover .gallery-video-frame::after {
+    left: 150%;
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    .video-index {
+        top: 10px;
+        left: 10px;
+        font-size: 8px;
+    }
+
+    .video-status {
+        right: 10px;
+        bottom: 40px;
+        font-size: 7px;
+    }
+
+    .gallery-video-info h4 {
+        font-size: 17px;
+    }
+}
+
 /* ==================================================
    CONTACTO
    ================================================== */
