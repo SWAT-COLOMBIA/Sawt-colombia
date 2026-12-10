@@ -174,43 +174,125 @@
 <!-- FIN QUIÉNES SOMOS -->
 
 
-    <!-- ===== BENEFICIOS ===== -->
-    <section class="benefits">
+    
+<!-- ===== BENEFICIOS ===== -->
+<section class="benefits" id="beneficios">
 
-      <div class="container">
+    <div class="container">
 
         <div class="section-title">
-          <h2>¿Por qué realizar nuestros cursos?</h2>
-          <p>Conoce las oportunidades de formación que ofrecemos.</p>
+            <span class="benefits-label">CRECE CON NOSOTROS</span>
+            <h2>¿Por qué realizar nuestros cursos?</h2>
+            <p>Conoce las oportunidades de formación que ofrecemos.</p>
         </div>
 
-        <div class="grid">
+        <div class="benefits-grid">
 
-          <article class="card">
-            <h3>Formación</h3>
-            <p>Conoce nuestros programas y sus contenidos.</p>
-          </article>
+            <!-- FORMACIÓN -->
+            <article class="benefit-card">
+                <div class="benefit-video">
+                    <video autoplay muted loop playsinline preload="metadata">
+                        <source src="videos/formacion.mp4" type="video/mp4">
+                    </video>
+                    <button class="video-open"
+                            type="button"
+                            data-video="videos/formacion.mp4"
+                            aria-label="Ampliar video de formación">
+                        <span>▶</span>
+                        <small>VER VIDEO</small>
+                    </button>
+                </div>
 
-          <article class="card">
-            <h3>Preparación</h3>
-            <p>Fortalece tus conocimientos y competencias.</p>
-          </article>
+                <div class="benefit-content">
+                    <span class="benefit-number">01</span>
+                    <h3>Formación</h3>
+                    <p>Conoce nuestros programas y sus contenidos.</p>
+                </div>
+            </article>
 
-          <article class="card">
-            <h3>Capacitación</h3>
-            <p>Encuentra el programa que se ajuste a tus objetivos.</p>
-          </article>
+            <!-- PREPARACIÓN -->
+            <article class="benefit-card">
+                <div class="benefit-video">
+                    <video autoplay muted loop playsinline preload="metadata">
+                        <source src="videos/preparacion.mp4" type="video/mp4">
+                    </video>
+                    <button class="video-open"
+                            type="button"
+                            data-video="videos/preparacion.mp4"
+                            aria-label="Ampliar video de preparación">
+                        <span>▶</span>
+                        <small>VER VIDEO</small>
+                    </button>
+                </div>
 
-          <article class="card">
-            <h3>Proyección</h3>
-            <p>Da un nuevo paso en tu desarrollo profesional.</p>
-          </article>
+                <div class="benefit-content">
+                    <span class="benefit-number">02</span>
+                    <h3>Preparación</h3>
+                    <p>Fortalece tus conocimientos y competencias.</p>
+                </div>
+            </article>
+
+            <!-- CAPACITACIÓN -->
+            <article class="benefit-card">
+                <div class="benefit-video">
+                    <video autoplay muted loop playsinline preload="metadata">
+                        <source src="videos/capacitacion.mp4" type="video/mp4">
+                    </video>
+                    <button class="video-open"
+                            type="button"
+                            data-video="videos/capacitacion.mp4"
+                            aria-label="Ampliar video de capacitación">
+                        <span>▶</span>
+                        <small>VER VIDEO</small>
+                    </button>
+                </div>
+
+                <div class="benefit-content">
+                    <span class="benefit-number">03</span>
+                    <h3>Capacitación</h3>
+                    <p>Encuentra el programa que se ajuste a tus objetivos.</p>
+                </div>
+            </article>
+
+            <!-- PROYECCIÓN -->
+            <article class="benefit-card">
+                <div class="benefit-video">
+                    <video autoplay muted loop playsinline preload="metadata">
+                        <source src="videos/proyeccion.mp4" type="video/mp4">
+                    </video>
+                    <button class="video-open"
+                            type="button"
+                            data-video="videos/proyeccion.mp4"
+                            aria-label="Ampliar video de proyección">
+                        <span>▶</span>
+                        <small>VER VIDEO</small>
+                    </button>
+                </div>
+
+                <div class="benefit-content">
+                    <span class="benefit-number">04</span>
+                    <h3>Proyección</h3>
+                    <p>Da un nuevo paso en tu desarrollo profesional.</p>
+                </div>
+            </article>
 
         </div>
+    </div>
 
-      </div>
+</section>
 
-    </section>
+<!-- ===== VISOR DE VIDEO AMPLIADO ===== -->
+<dialog class="video-modal" id="videoModal">
+
+    <button class="video-close" id="videoClose" type="button"
+            aria-label="Cerrar video">×</button>
+
+    <video id="expandedVideo" controls autoplay playsinline>
+    </video>
+
+</dialog>
+<!-- ===== FIN BENEFICIOS ===== -->
+
 
     <!-- ===== CURSOS ===== -->
     <section id="cursos">
