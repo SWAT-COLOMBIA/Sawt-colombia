@@ -60,8 +60,10 @@ img {
 
 
 
+
 /* =========================================
    NAVEGACIÓN PREMIUM - SWAT BODYGUARDS
+   Diseño institucional moderno
 ========================================= */
 
 .site-header {
@@ -70,15 +72,16 @@ img {
     z-index: 1000;
     width: 100%;
     padding: 0;
-    background: rgba(8, 8, 8, 0.94);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: rgba(8, 9, 11, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid rgba(214, 170, 75, 0.35);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.45);
 }
 
 .swat-nav {
-    width: min(1400px, 94%);
+    position: relative;
+    width: min(1450px, 94%);
     min-height: 88px;
     margin: auto;
     display: flex;
@@ -87,21 +90,29 @@ img {
     gap: 25px;
 }
 
-/* LOGOTIPO Y MARCA */
+/* =========================================
+   LOGOTIPO Y MARCA
+========================================= */
 
 .swat-brand {
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 14px;
     text-decoration: none;
     flex-shrink: 0;
 }
 
 .swat-brand img {
-    width: 58px;
-    height: 58px;
+    width: 62px;
+    height: 62px;
     object-fit: contain;
-    filter: drop-shadow(0 0 8px rgba(214, 170, 75, 0.18));
+    filter: drop-shadow(0 0 10px rgba(214, 170, 75, 0.25));
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.swat-brand:hover img {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 15px rgba(214, 170, 75, 0.5));
 }
 
 .swat-brand span {
@@ -111,27 +122,30 @@ img {
 }
 
 .swat-brand strong {
-    color: #e2bd70;
-    font-size: 23px;
+    color: #e7c477;
+    font-size: 25px;
     font-weight: 900;
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
+    text-shadow: 0 0 15px rgba(214, 170, 75, 0.15);
 }
 
 .swat-brand small {
-    color: #ffffff;
+    color: #f5f5f5;
     font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 4px;
-    margin-top: 6px;
+    font-weight: 800;
+    letter-spacing: 4.5px;
+    margin-top: 7px;
 }
 
-/* ENLACES DE NAVEGACIÓN */
+/* =========================================
+   ENLACES DE NAVEGACIÓN
+========================================= */
 
 .nav-links {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 8px;
+    gap: 5px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -145,11 +159,11 @@ img {
 .nav-link {
     position: relative;
     display: inline-block;
-    padding: 12px 13px;
-    color: #e6e6e6;
+    padding: 13px 14px;
+    color: #d5d5d5;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1.3px;
+    letter-spacing: 1.4px;
     text-decoration: none;
     transition: color 0.3s ease;
 }
@@ -157,19 +171,19 @@ img {
 .nav-link::after {
     content: "";
     position: absolute;
-    left: 13px;
-    right: 13px;
-    bottom: 3px;
+    left: 14px;
+    right: 14px;
+    bottom: 5px;
     height: 2px;
-    background: #d6aa4b;
+    background: linear-gradient(90deg, #b98a35, #f4d78e);
     transform: scaleX(0);
-    transform-origin: left;
+    transform-origin: center;
     transition: transform 0.3s ease;
 }
 
 .nav-link:hover,
 .nav-link.active {
-    color: #e4bd65;
+    color: #e8c77f;
 }
 
 .nav-link:hover::after,
@@ -177,36 +191,49 @@ img {
     transform: scaleX(1);
 }
 
-/* BOTÓN DE INSCRIPCIONES */
+/* =========================================
+   BOTÓN DE INSCRIPCIONES
+========================================= */
 
 .nav-enroll {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    padding: 14px 19px;
-    margin-left: 8px;
-    background: linear-gradient(135deg, #e8c77f, #bd8b32);
+    justify-content: center;
+    gap: 13px;
+    padding: 15px 21px;
+    margin-left: 10px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f0d48e, #bd8b32);
     color: #111;
     font-size: 10px;
     font-weight: 900;
-    letter-spacing: 1.2px;
+    letter-spacing: 1.4px;
     text-decoration: none;
     border: 1px solid #e8c77f;
-    transition: all 0.3s ease;
+    box-shadow: 0 5px 18px rgba(214, 170, 75, 0.13);
+    transition: all 0.35s ease;
 }
 
 .nav-enroll span {
-    font-size: 17px;
+    font-size: 18px;
+    transition: transform 0.3s ease;
 }
 
 .nav-enroll:hover {
-    background: #fff;
-    border-color: #fff;
+    background: linear-gradient(135deg, #fff2c9, #e2bd70);
+    color: #080808;
     transform: translateY(-3px);
-    box-shadow: 0 7px 20px rgba(214, 170, 75, 0.25);
+    box-shadow: 0 9px 25px rgba(214, 170, 75, 0.3);
 }
 
-/* MENÚ HAMBURGUESA */
+.nav-enroll:hover span {
+    transform: translate(3px, -3px);
+}
+
+/* =========================================
+   MENÚ HAMBURGUESA
+========================================= */
 
 .menu-toggle {
     display: none;
@@ -215,54 +242,82 @@ img {
 .menu-icon {
     display: none;
     cursor: pointer;
+    user-select: none;
 }
 
-/* TABLETAS Y CELULARES */
+/* =========================================
+   TABLETAS Y CELULARES
+========================================= */
 
 @media (max-width: 900px) {
 
     .swat-nav {
-        min-height: 78px;
         width: 92%;
+        min-height: 78px;
     }
 
     .menu-icon {
+        position: relative;
         display: flex;
         flex-direction: column;
         justify-content: center;
+        align-items: center;
         gap: 6px;
-        width: 44px;
-        height: 44px;
-        padding: 9px;
-        border: 1px solid rgba(214, 170, 75, 0.45);
+        width: 46px;
+        height: 46px;
+        padding: 10px;
+        border: 1px solid rgba(214, 170, 75, 0.5);
+        background: rgba(214, 170, 75, 0.05);
+        transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .menu-icon:hover {
+        background: rgba(214, 170, 75, 0.13);
+        border-color: #e8c77f;
     }
 
     .menu-icon span {
         display: block;
         width: 100%;
         height: 2px;
-        background: #e4bd65;
+        background: #e8c77f;
         transition: all 0.3s ease;
     }
+
+    /* PANEL DESPLEGABLE */
 
     .nav-links {
         position: absolute;
         top: 100%;
-        left: 0;
-        width: 100%;
-        display: none;
+        left: -4.35%;
+        width: 108.7%;
+        display: flex;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
         padding: 15px 5% 25px;
-        background: rgba(8, 8, 8, 0.98);
-        border-top: 1px solid rgba(214, 170, 75, 0.25);
-        border-bottom: 1px solid rgba(214, 170, 75, 0.35);
-        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+        background: rgba(8, 9, 11, 0.99);
+        border-top: 1px solid rgba(214, 170, 75, 0.3);
+        border-bottom: 1px solid rgba(214, 170, 75, 0.4);
+        box-shadow: 0 18px 35px rgba(0, 0, 0, 0.55);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-12px);
+        transition:
+            opacity 0.3s ease,
+            visibility 0.3s ease,
+            transform 0.3s ease;
     }
 
+    /* ABRIR MENÚ */
+
     .menu-toggle:checked ~ .nav-links {
-        display: flex;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
     }
 
     .nav-links li {
@@ -271,7 +326,9 @@ img {
 
     .nav-link {
         display: block;
-        padding: 16px 10px;
+        width: 100%;
+        padding: 17px 12px;
+        font-size: 12px;
         border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
 
@@ -279,14 +336,20 @@ img {
         display: none;
     }
 
-    .nav-enroll {
-        display: flex;
-        justify-content: center;
-        margin: 18px 0 0;
-        padding: 16px;
+    .nav-link:hover {
+        padding-left: 19px;
+        background: rgba(214, 170, 75, 0.06);
     }
 
-    /* Animación de las tres líneas */
+    .nav-enroll {
+        display: flex;
+        width: 100%;
+        margin: 18px 0 0;
+        padding: 17px;
+    }
+
+    /* ANIMACIÓN DEL ICONO */
+
     .menu-toggle:checked + .menu-icon span:first-child {
         transform: translateY(8px) rotate(45deg);
     }
@@ -300,26 +363,67 @@ img {
     }
 }
 
-/* AJUSTES PARA PANTALLAS PEQUEÑAS */
+/* =========================================
+   PANTALLAS PEQUEÑAS
+========================================= */
 
 @media (max-width: 480px) {
 
+    .swat-nav {
+        width: 92%;
+        min-height: 72px;
+    }
+
+    .swat-brand {
+        gap: 10px;
+    }
+
     .swat-brand img {
-        width: 48px;
-        height: 48px;
+        width: 49px;
+        height: 49px;
     }
 
     .swat-brand strong {
         font-size: 20px;
+        letter-spacing: 2px;
     }
 
     .swat-brand small {
-        font-size: 9px;
-        letter-spacing: 3px;
+        font-size: 8px;
+        letter-spacing: 3.5px;
     }
 
-    .swat-nav {
-        min-height: 70px;
+    .menu-icon {
+        width: 43px;
+        height: 43px;
+    }
+
+    .nav-links {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
+
+/* =========================================
+   ACCESIBILIDAD Y MOVIMIENTO
+========================================= */
+
+.nav-link:focus-visible,
+.nav-enroll:focus-visible,
+.menu-icon:focus-visible {
+    outline: 2px solid #f0d48e;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .swat-brand img,
+    .nav-link,
+    .nav-link::after,
+    .nav-enroll,
+    .nav-enroll span,
+    .menu-icon span,
+    .nav-links {
+        transition: none;
     }
 }
 
