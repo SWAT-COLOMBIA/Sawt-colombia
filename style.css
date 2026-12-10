@@ -918,84 +918,188 @@ section {
 }
 
 
-/* ==================================================
-   BENEFICIOS
-   ================================================== */
+
+/* =====================================
+   BENEFICIOS CON VIDEOS - SWAT
+===================================== */
 
 .benefits {
-  background:
-    linear-gradient(145deg, #101419, #0a0c0f);
-  border-top: 1px solid rgba(255,255,255,.04);
-  border-bottom: 1px solid rgba(255,255,255,.04);
+    padding: 100px 25px;
+    background: #0b0b0b;
+    color: #fff;
 }
 
-
-/* CUADRÍCULAS */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(230px, 1fr)
-  );
-  gap: 25px;
+.benefits-label {
+    display: block;
+    color: #d6aa4b;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
 }
 
-
-/* TARJETAS */
-.card {
-  position: relative;
-  background: linear-gradient(
-    145deg,
-    #191f25,
-    #11161b
-  );
-
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 10px;
-
-  padding: 35px 28px;
-
-  box-shadow: 0 10px 30px rgba(0,0,0,.18);
-
-  overflow: hidden;
-  transition: all .35s ease;
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 50px;
 }
 
-.card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 45px;
-  height: 3px;
-  background: var(--gold);
-  transition: width .35s ease;
+.benefit-card {
+    background: #151515;
+    border: 1px solid rgba(214, 170, 75, 0.25);
+    overflow: hidden;
+    transition: transform .35s ease, border-color .35s ease;
 }
 
-.card:hover {
-  transform: translateY(-8px);
-  border-color: var(--gold-dark);
-  box-shadow: 0 18px 35px rgba(0,0,0,.35);
+.benefit-card:hover {
+    transform: translateY(-8px);
+    border-color: #d6aa4b;
 }
 
-.card:hover::before {
-  width: 100%;
+/* VIDEO DE CADA TARJETA */
+
+.benefit-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #050505;
 }
 
-.card h3 {
-  font-family: 'Barlow Condensed', sans-serif;
-  color: var(--gold-light);
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: .5px;
-  margin-bottom: 15px;
+.benefit-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
-.card p {
-  color: #b8bec5;
-  font-size: 13px;
-  line-height: 1.9;
+.video-open {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: rgba(0, 0, 0, 0.12);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background .3s ease;
 }
+
+.video-open span {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    padding-left: 4px;
+    border: 2px solid #e4bd65;
+    border-radius: 50%;
+    color: #e4bd65;
+    font-size: 21px;
+    background: rgba(0, 0, 0, .65);
+}
+
+.video-open small {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.video-open:hover {
+    background: rgba(0, 0, 0, 0.42);
+}
+
+/* TEXTO DE LAS TARJETAS */
+
+.benefit-content {
+    padding: 25px 22px 30px;
+}
+
+.benefit-number {
+    color: #d6aa4b;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.benefit-content h3 {
+    color: #fff;
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.benefit-content p {
+    color: #bdbdbd;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* VISOR AMPLIADO */
+
+.video-modal {
+    width: min(1000px, 92vw);
+    max-width: none;
+    padding: 0;
+    border: 1px solid #d6aa4b;
+    background: #050505;
+    overflow: visible;
+}
+
+.video-modal::backdrop {
+    background: rgba(0, 0, 0, .92);
+    backdrop-filter: blur(8px);
+}
+
+.video-modal video {
+    display: block;
+    width: 100%;
+    max-height: 82vh;
+    background: #000;
+}
+
+.video-close {
+    position: absolute;
+    top: -45px;
+    right: 0;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #d6aa4b;
+    background: #111;
+    color: #e4bd65;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* TABLETAS */
+
+@media (max-width: 1000px) {
+    .benefits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 550px) {
+    .benefits {
+        padding: 70px 18px;
+    }
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .benefit-content {
+        padding: 22px;
+    }
+}
+
 
 
 /* ==================================================
